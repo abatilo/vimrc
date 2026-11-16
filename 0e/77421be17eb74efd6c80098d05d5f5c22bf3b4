@@ -1,0 +1,21 @@
+## Intent & Decisions
+The user asked to default to agent view after re-enabling the left arrow shortcut in 29d95e6, and asked to commit and push only this change. The uncommitted edits in claude_settings.json and lib/codex.sh predate this work and stay uncommitted.
+
+## Actions & Verification
+Ran merge_json ~/.claude.json claude_global_config.json by sourcing lib/claude.sh. ~/.claude.json then showed "defaultToAgentsView": true and passed jq -e. Did not start a new `claude` process to watch agent view open.
+
+## Errors & Mistakes
+The first attempt to locate the claude binary used `command -v claude`, which returned the shell alias `caffeinate -dims -- claude` and made grep fail. `whence -p claude` returned the real path.
+
+## Attempts & Outcomes
+None
+
+## Findings & Constraints
+The docs name the setting but not the file that stores it. The 2.1.325 binary reads it as getGlobalConfig().defaultToAgentsView===!0 and lists it beside leftArrowOpensAgents in the global config keys, which is why it goes in claude_global_config.json. Slash commands such as /config are not available inside agent view; the binary's hint says to run `/config defaultToAgentsView=false` in a session to stop opening there. `claude agents --cwd <dir>` only filters the list; a new session runs in the directory where agent view was opened, or in a repository picked with `@`. Docs: https://code.claude.com/docs/en/agent-view.md
+
+## Relevant Files & Commits
+29d95e6: turned leftArrowOpensAgents back on, with notes on why no keybinding or mod can open agent view.
+9695ebe: added claude_global_config.json and the merge_json call in lib/claude.sh.
+
+## Open Questions
+The shell alias claude='caffeinate -dims -- claude' now wraps agent view too; not checked whether that matters.
