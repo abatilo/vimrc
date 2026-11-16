@@ -1,3 +1,4 @@
 {
-  "leftArrowOpensAgents": true
+  "leftArrowOpensAgents": true,
+  "defaultToAgentsView": true
 }
