@@ -1,0 +1,21 @@
+## Intent & Decisions
+The user asked how to open agent view, learned that left arrow on an empty prompt is the only in-session way, and asked to re-enable the shortcut that 9695ebe turned off. The user asked to commit and push only this change; the uncommitted edits in claude_settings.json and lib/codex.sh predate this work and stay uncommitted. Chose an explicit true over reverting 9695ebe, because merge_json cannot remove a key from ~/.claude.json.
+
+## Actions & Verification
+Ran merge_json ~/.claude.json claude_global_config.json by sourcing lib/claude.sh. ~/.claude.json then showed "leftArrowOpensAgents": true and passed jq -e. The key press itself was not tested; a running session may need a restart.
+
+## Errors & Mistakes
+None
+
+## Attempts & Outcomes
+Looked for another way to bind a key to agent view. The keybindings action list (build 2.1.325) has agents:* actions that work only inside agent view, and no action that opens it. The mod API has $.command.register and Button hotkeys scoped to the mod's own focused pane or band, and no call that opens agent view. A mod or keybindings.json therefore cannot replace this shortcut.
+
+## Findings & Constraints
+Claude Code reads leftArrowOpensAgents only from ~/.claude.json, not settings.json (from 9695ebe). The docs do not state the default value of leftArrowOpensAgents, which is another reason to set true explicitly. Docs: https://code.claude.com/docs/en/agent-view.md
+
+## Relevant Files & Commits
+9695ebe: turned the shortcut off and added claude_global_config.json plus the merge_json call in lib/claude.sh.
+lib/claude.sh: merge_json and setup_claude, which apply this file to ~/.claude.json.
+
+## Open Questions
+None
