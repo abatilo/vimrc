@@ -50,6 +50,32 @@ Follow useful links to issues and discussions. These sources are
 opportunities, not prerequisites or a checklist: unavailable context alone
 must not block progress.
 
+## Data-oriented design
+
+Design around the data you have, the results you need, and the constraints
+you must meet.
+
+Understand the workload: data volume, distribution, relationships, lifetime,
+and access patterns. Choose representations around what each operation reads
+and writes, including concurrent access.
+
+Express work as transformations with clear inputs, outputs, ownership, and
+dependencies. Consider processing similar work together to share setup,
+decisions, and data access. Limit dependencies on storage layout while
+exposing the information each operation needs.
+
+Account for the full path from input to result on the target hardware:
+computation, data movement, allocation, conversion, synchronization, and
+waiting. Look for unnecessary work, reusable results, and opportunities to
+compute earlier.
+
+Check correctness and compare relevant measures against a baseline on
+representative workloads. Distinguish latency, throughput, and memory costs.
+Include the effort to understand and change the code.
+
+Prefer the simplest structure that meets the requirements. Revisit it when
+the workload, hardware, or requirements change.
+
 ## Scope and subtraction
 
 Challenge the request and interview the user when doing so helps establish
