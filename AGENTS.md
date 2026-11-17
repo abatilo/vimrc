@@ -12,15 +12,19 @@ special case, consider whether changing the representation would make that
 case ordinary. Judge simplicity by how much a reader must understand and
 keep track of, not by familiarity or line count alone.
 
-Model the domain as values. Put decisions in a functional core: pure
-functions that take values and return values, including values that describe
-the effects to perform. Put effects in an imperative shell that gathers the
-inputs, calls the core, and carries out the result. Time and randomness are
-effects. The shell calls the core, and the core never calls the shell,
-because a core that needs no infrastructure can be read, tested, and changed
-as plain logic. The core receives data, not clients or connections. When a
-decision appears in the shell, move the decision into the core and pass the
-facts that the decision needs as values.
+Model the domain as values. Prefer decisions in a functional core: pure
+functions whose results depend only on their inputs and that do not change
+externally visible state. Return results, state transitions, or descriptions
+of effects. The imperative shell gathers inputs, calls the core, and carries
+out effects. The core receives data, not clients, connections, or effectful
+callbacks. Reading time, sampling randomness, and accessing external state
+belong in the shell.
+
+Choose boundaries that simplify reasoning and testing, not purity for its
+own sake. A workflow can alternate between effects and pure decisions when
+later inputs depend on earlier results. Keep effect ordering and failure
+handling visible, and preserve concurrency guarantees. Extra layers, data
+loading, or an interpreter for effect descriptions need a concrete benefit.
 
 Minimize mutable state, keep it in one obvious place, and make mutations
 visible. Prefer small functions with explicit inputs and outputs and narrow
@@ -28,16 +32,19 @@ interfaces. Make common operations straightforward to use, with unsurprising
 defaults. Break complex expressions into named intermediate values that a
 reader can step through in a debugger.
 
-Keep behavior local. A reader should be able to tell what a unit of code
-does by reading that unit, because every behavior defined elsewhere is
-something the reader must find and remember. Make the behavior visible at
-the place where it occurs. The implementation can live elsewhere: a
-well-named function called with explicit arguments is local, and a handler
-registered in another file is not. Prefer locality over removing duplication
-and over separating concerns into different files. When they conflict, weigh
-the distance: behavior a few lines away costs little, and behavior in
-another file costs much more. The split between the core and the shell keeps
-locality when the shell calls the core explicitly.
+Keep behavior understandable where it is used. Make relevant inputs, state
+changes, and control flow apparent. A clear call or declaration can expose
+behavior while its implementation lives elsewhere. Locality does not
+require inlining every detail.
+
+Keep code close when it must be understood or changed together. Prefer
+locality over removing repetition, but weigh the risk of shared rules
+drifting apart. Judge separation by what a reader must find and remember,
+not file distance alone. When behavior is indirect, make its connections
+discoverable from the affected code. Check a representative path from
+trigger to outcome and consider which parts a likely change would affect.
+The core and shell can stay close while keeping decisions separate from
+effects.
 
 Let concrete uses reveal abstractions. Some duplication is acceptable, and
 repeating the work can reveal which parts actually belong together. A third
