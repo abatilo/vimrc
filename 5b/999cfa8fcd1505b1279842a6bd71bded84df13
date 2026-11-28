@@ -1,0 +1,26 @@
+## Intent & Decisions
+The user asked to modernize AGENTS.md from three AI-generated literature reviews on software maintainability, the Anthropic prompting guide for Claude Fable 5.2, and later a fourth literature review on understanding and changing large codebases. The research takes precedence over the earlier text. The user then asked for repeated independent readability reviews until findings became nitpicks.
+Explicit user decisions: remove the ownership sentence; refactors go in atomic commits in stacked PRs; one commit per branch is heavily encouraged but not a hard requirement; opening a PR needs no approval; about 400 changed lines per PR is a guideline, not a requirement; do not include the "put a change where the invariant is owned" rule, because no experiment supports it.
+Decisions made by the agent and reported to the user as overridable: the precedence order; commit history can establish only three conventions (message format, branch names, direct commits on main); commenting on any PR still needs approval; force-push approval rule; the two exceptions for a checked-out branch that is not main; documentation comments defined by position; the Comments section does not apply to files that configure a tool; deletions only when the task changes files; refactor triggers stated as four observations.
+
+## Actions & Verification
+No actions outside the diff. Fifteen independent reviewer subagents with no conversation context read the whole file across two loops. Finding counts: 63, 39, 46, 15, 13, 9, 10, 11, 9, 9, 1, then after the fourth report was added: 5, 3, 4, 3. The last reviewer reported no HIGH finding and called the document ready. There are no tests for this file.
+
+## Errors & Mistakes
+Definitions that the agent added to remove one ambiguity repeatedly created the next finding (for example "shared interface", "a branch that only you have committed to", "configuration files"). Later rounds mostly reviewed text from the round before. The stack rules were first added without reconciling them with Approval and Refactoring, which cost five review rounds.
+
+## Attempts & Outcomes
+The last review's findings 2 and 3 were not applied: a mild tension between "you do not have to read every source" and "read the Git history" in Finding the code to change, and the order of "Examples are" under Finishing work. Three polish findings from round 10 of the first loop were also not applied. The reviewers said none causes a wrong action.
+
+## Findings & Constraints
+~/.claude/CLAUDE.md and ~/.codex/AGENTS.md are symlinks to this file, so every edit applies to all sessions at once.
+The citations were copied from the four AI-generated reviews and from the agent's memory of titles and authors. Nobody checked them against the original papers. [Dzidek 2008] and [Labuschagne 2017] were identified from descriptions only. The authors of [Cai 2015], [Alves 2017], [Soh 2013], and [Zimmermann 2005] come from memory. The fourth report wrongly attributed the feature location survey to Rubin and Chechik; that survey is not cited here.
+This repository commits directly on master, so under the new rules agents commit here without a stack.
+
+## Relevant Files & Commits
+plugins/abatilo-core/skills/gh-stack/references/stack-design.md says "Multiple commits per branch are fine"; AGENTS.md now strongly prefers one. Read it before changing either.
+plugins/abatilo-core/skills/git-commit/SKILL.md defines the commit atomicity that the new section follows.
+bef2f06 and ae0be66 are the previous versions of the functional core and data-oriented design sections.
+
+## Open Questions
+Whether replies on the agent's own PRs should need approval. Whether the gh-stack skill text should be changed to match. Whether the citations will be verified against the papers.
