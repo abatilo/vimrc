@@ -1,0 +1,25 @@
+## Intent & Decisions
+The user asked to turn the nine-step workflow from the fourth literature review ("Evidence-backed techniques for understanding and changing large codebases") into a skill in abatilo-core, written with the skill-creator skill, then to bump the version and commit and push directly to the main branch.
+Agent decisions: the name trace-code; no `context: fork` and no `allowed-tools`, because steps 7 to 9 edit code in the main session; a table that scales the steps to the request, so that a small question does not run all nine; Go and cross-service material in references/runtime-tracing.md so that SKILL.md stays language-neutral; the sources in references/evidence.md.
+Step 7 keeps the "component that owns the rule or state" preference, labelled as a design judgment. The user excluded that rule from AGENTS.md because no experiment supports it, but asked for the full nine steps here.
+
+## Actions & Verification
+Ran the co-change command from step 6 on AGENTS.md in this repository; it listed co-changed files as intended. Confirmed with `go tool trace -help` on go1.27.4 that -pprof (net, sync, syscall, sched) and -d=parsed exist.
+Not done: the skill-creator evaluation loop (test prompts, baseline runs, viewer) and the description optimization loop. The skill has not been run on a real task.
+
+## Errors & Mistakes
+None.
+
+## Attempts & Outcomes
+A first form of the co-change command, `git log --name-only -- <path>`, was rejected before writing: a pathspec limits the listed names to the path itself.
+
+## Findings & Constraints
+The findings and numbers in references/evidence.md were copied from an AI-generated literature review and are not verified against the papers. Some author names come from the agent's memory. The file says so.
+Minor version bump 0.35.0 to 0.36.0, per plugins/abatilo-core/CLAUDE.md (new skill).
+
+## Relevant Files & Commits
+5b999cf added the AGENTS.md subsection "Finding the code to change", which states four of these steps as standing rules.
+plugins/abatilo-core/skills/repo-explore/SKILL.md covers external repositories; trace-code covers the repository being worked in.
+
+## Open Questions
+Whether the description triggers too often, because it claims "before any change to code that you do not already understand".
