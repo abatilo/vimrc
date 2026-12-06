@@ -1,0 +1,21 @@
+## Intent & Decisions
+Make the git-commit skill description refer to an agent across all four CLI installations. Apply a patch bump from 0.36.0 to 0.36.1 and publish directly to master as requested.
+
+## Actions & Verification
+Pushed master. Refreshed the Claude Code marketplace and updated its user plugin. Updated the Copilot CLI plugin, installed the plugin in Antigravity CLI, and copied the skill file into the Codex personal skill directory.
+Removed the unsupported model pin from the three Antigravity-local review agent files to restore loadability after the refresh. Antigravity plugin validation passed with five skills and three agents. All four installed git-commit skill files matched the repository file byte for byte. Checked the staged diff and confirmed master matches origin/master.
+
+## Errors & Mistakes
+The Antigravity install replaced the existing plugin and copied in a Claude model pin that made Antigravity skip the review agents. A temporary copy confirmed that removing the pin restored all three before the local files were adjusted.
+
+## Attempts & Outcomes
+Antigravity validation of the source plugin requires conversion by the installer. Validation of the installed plugin confirmed the converted manifest is usable.
+
+## Findings & Constraints
+Claude Code reports that a restart is required to apply the update. A future full Antigravity reinstall may copy the unsupported model pin again.
+
+## Relevant Files & Commits
+plugins/abatilo-core/CLAUDE.md defines the patch bump. lib/codex.sh identifies the Codex personal skill path. adf6a53 introduced the model pin that Antigravity rejects.
+
+## Open Questions
+The four installs were verified on disk. No new interactive session invoked the skill.
