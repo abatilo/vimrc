@@ -18,7 +18,7 @@ Explore external GitHub repositories by cloning them locally and using the Explo
 ## Cache Location
 
 ```
-~/.cache/claude/repos/<owner>/<repo>/
+~/.cache/repo-explore/repos/<owner>/<repo>/
 ```
 
 ## Workflow
@@ -34,7 +34,7 @@ Extract owner and repo from various formats:
 ### 2. Check Cache
 
 ```bash
-ls ~/.cache/claude/repos/<owner>/<repo>/
+ls ~/.cache/repo-explore/repos/<owner>/<repo>/
 ```
 
 - **If exists**: Check if update needed (see `references/update-reference.md`)
@@ -43,8 +43,8 @@ ls ~/.cache/claude/repos/<owner>/<repo>/
 ### 3. Clone Repository
 
 ```bash
-mkdir -p ~/.cache/claude/repos/<owner>
-git clone https://github.com/<owner>/<repo>.git ~/.cache/claude/repos/<owner>/<repo>
+mkdir -p ~/.cache/repo-explore/repos/<owner>
+git clone https://github.com/<owner>/<repo>.git ~/.cache/repo-explore/repos/<owner>/<repo>
 ```
 
 ### 4. Version Detection
@@ -58,7 +58,7 @@ Consult `references/version-detection.md` for:
 
 If a matching version is found:
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 git fetch --all --tags
 git checkout <tag>
 ```
@@ -81,7 +81,7 @@ Example:
 ```
 Agent(
   subagent_type="Explore",
-  prompt="""In ~/.cache/claude/repos/owner/repo/, find how authentication is implemented.
+  prompt="""In ~/.cache/repo-explore/repos/owner/repo/, find how authentication is implemented.
 
 Requirements for your response:
 - Include code snippets with file paths and line numbers

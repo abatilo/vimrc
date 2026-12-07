@@ -301,7 +301,7 @@ end
 After extracting version `X.Y.Z`, try these git tags in order:
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 git fetch --all --tags
 
 # Try in order:

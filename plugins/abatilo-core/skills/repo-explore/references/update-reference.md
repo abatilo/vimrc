@@ -16,7 +16,7 @@ Instructions for updating, refreshing, and managing cached repositories.
 
 All cached repos are stored at:
 ```
-~/.cache/claude/repos/<owner>/<repo>/
+~/.cache/repo-explore/repos/<owner>/<repo>/
 ```
 
 ## Common Update Operations
@@ -26,7 +26,7 @@ All cached repos are stored at:
 Fetch all updates from remote without changing your current checkout:
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 git fetch --all --tags --prune
 ```
 
@@ -37,7 +37,7 @@ git fetch --all --tags --prune
 ### Update to Latest Default Branch
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 
 # Determine default branch
 git remote show origin | grep "HEAD branch" | cut -d: -f2 | xargs
@@ -51,7 +51,7 @@ git checkout master && git pull origin master
 ### Switch to a Specific Version/Tag
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 git fetch --all --tags
 git checkout <tag-name>
 ```
@@ -64,7 +64,7 @@ git checkout v2.1.0
 ### Switch to a Specific Branch
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 git fetch --all
 git checkout <branch-name>
 git pull origin <branch-name>
@@ -73,7 +73,7 @@ git pull origin <branch-name>
 ### Switch to a Specific Commit
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 git checkout <commit-sha>
 ```
 
@@ -105,7 +105,7 @@ git checkout <commit-sha>
 ### What version am I on?
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 
 # Show current commit
 git rev-parse HEAD
@@ -123,7 +123,7 @@ git branch --show-current
 ### How old is my checkout?
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 
 # Last fetch time (approximate via FETCH_HEAD)
 stat -f "%Sm" .git/FETCH_HEAD 2>/dev/null || stat -c "%y" .git/FETCH_HEAD 2>/dev/null
@@ -135,7 +135,7 @@ git log -1 --format="%ci"
 ### What tags are available?
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 
 # List all tags
 git tag -l
@@ -157,7 +157,7 @@ git for-each-ref --sort=-creatordate --format '%(refname:short) %(creatordate:sh
 If local changes exist (shouldn't happen, but possible):
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 
 # Check status
 git status
@@ -181,7 +181,7 @@ git describe --tags --always
 If checkout fails due to conflicts:
 
 ```bash
-cd ~/.cache/claude/repos/<owner>/<repo>
+cd ~/.cache/repo-explore/repos/<owner>/<repo>
 
 # Force checkout (discards local changes)
 git checkout -f <tag-or-branch>
@@ -193,11 +193,11 @@ If git commands fail or repo seems broken:
 
 ```bash
 # Remove and re-clone
-rm -rf ~/.cache/claude/repos/<owner>/<repo>
+rm -rf ~/.cache/repo-explore/repos/<owner>/<repo>
 
 # Then re-run the clone workflow from SKILL.md
-mkdir -p ~/.cache/claude/repos/<owner>
-git clone https://github.com/<owner>/<repo>.git ~/.cache/claude/repos/<owner>/<repo>
+mkdir -p ~/.cache/repo-explore/repos/<owner>
+git clone https://github.com/<owner>/<repo>.git ~/.cache/repo-explore/repos/<owner>/<repo>
 ```
 
 ### Network Issues
@@ -222,26 +222,26 @@ gh auth status  # For GitHub CLI
 ### List All Cached Repos
 
 ```bash
-find ~/.cache/claude/repos -maxdepth 2 -mindepth 2 -type d 2>/dev/null
+find ~/.cache/repo-explore/repos -maxdepth 2 -mindepth 2 -type d 2>/dev/null
 ```
 
 ### Check Cache Size
 
 ```bash
-du -sh ~/.cache/claude/repos/
-du -sh ~/.cache/claude/repos/*/* 2>/dev/null | sort -h
+du -sh ~/.cache/repo-explore/repos/
+du -sh ~/.cache/repo-explore/repos/*/* 2>/dev/null | sort -h
 ```
 
 ### Remove a Specific Repo
 
 ```bash
-rm -rf ~/.cache/claude/repos/<owner>/<repo>
+rm -rf ~/.cache/repo-explore/repos/<owner>/<repo>
 ```
 
 ### Clear Entire Cache
 
 ```bash
-rm -rf ~/.cache/claude/repos/
+rm -rf ~/.cache/repo-explore/repos/
 ```
 
 ## Best Practices
