@@ -73,6 +73,7 @@ grep -q "setopt appendhistory" ~/.zshrc || echo "setopt appendhistory" >>~/.zshr
 
 grep -qF "octo()" ~/.zshrc || echo "octo() { vim -c \"Octo pr edit \$1\" }" >>~/.zshrc
 grep -qF "ask()" ~/.zshrc || echo "ask() { claude --model claude-sonnet-5-5 --effort low --print \$1 }" >>~/.zshrc
+grep -q "alias mine=" ~/.zshrc || echo "alias mine='gh search prs --owner coreweave --state open --author @me --archived=false --sort updated'" >>~/.zshrc
 grep -q "export PAGER=" ~/.zshrc || echo "export PAGER=" >>~/.zshrc
 grep -qF "tmpdir()" ~/.zshrc || cat <<'EOF' >>~/.zshrc
 tmpdir() {
