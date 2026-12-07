@@ -1,0 +1,20 @@
+## Intent & Decisions
+Use the requested ~/.cache/repo-explore/repos root throughout the skill, without changing the per-owner layout or migrating local data. Apply a patch bump for this tweak.
+
+## Actions & Verification
+Verified all 26 original references were replaced, no tracked file still mentions the old root, the manifest parses as version 0.36.2, and the staged diff passes git diff --check. No live skill invocation.
+
+## Errors & Mistakes
+None
+
+## Attempts & Outcomes
+None
+
+## Findings & Constraints
+The remote advertises master as HEAD and has no branch named main.
+
+## Relevant Files & Commits
+plugins/abatilo-core/CLAUDE.md specifies the version policy; b743644 is the prior agent-neutral plugin patch.
+
+## Open Questions
+Confirm whether to publish to master or create main.
