@@ -1,0 +1,21 @@
+## Intent & Decisions
+The user first asked whether gh-dash could default only the "My Pull Requests" section to `is:pr org:coreweave is:open author:@me` instead of scoping to the current repo. After confirming gh-dash only has a global `smartFilteringAtLaunch` toggle, the user asked for a `gh` CLI one-liner and then asked to add it as a `mine` alias in `~/abatilo/vimrc`, commit and push to the default branch (`master`), and add it to `~/.zshrc`. Used the `gh-dash`-equivalent query (`--archived=false --sort updated`) with `gh search prs`.
+
+## Actions & Verification
+Appended `alias mine='gh search prs --owner coreweave --state open --author @me --archived=false --sort updated'` to `~/.zshrc` using the same idempotent `grep -q` check as `install.sh`. Ran `bash -n install.sh` (passed), `shellcheck -x install.sh` (passed with no warnings), and verified `zsh -ic 'alias mine && mine --limit 1'` returned open CoreWeave PRs. Left unrelated pre-existing working tree changes in `claude_settings.json` and `lib/codex.sh` unstaged.
+
+## Errors & Mistakes
+None.
+
+## Attempts & Outcomes
+Inspected `dlvhdr/gh-dash` at installed tag `v4.26.2` (and checked diff to `origin/main`). Confirmed `GetConfigFiltersWithCurrentRemoteAdded` in `internal/tui/components/section/section.go` only skips adding `repo:<owner>/<name>` when global `smartFilteringAtLaunch` is `false` or an explicit `repo:` filter token is present (not `org:`). Abandoned changing `gh-dash-config.yml` in favor of the `mine` shell alias requested by the user.
+
+## Findings & Constraints
+`install.sh` only appends the alias when `~/.zshrc` does not already contain `alias mine=`, matching the `alias vi=` and `alias vim=` pattern in `install.sh`.
+
+## Relevant Files & Commits
+- `~/.zshrc`: holds the live `mine` alias appended directly for onboarding without re-running the full destructive `install.sh`.
+- `50fb09a`: prior `install.sh` + `~/.zshrc` helper update used as convention reference.
+
+## Open Questions
+None.
