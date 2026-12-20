@@ -1,0 +1,20 @@
+## Intent & Decisions
+Commit the supplied autoMode.allow rules verbatim, separately from Claude's model and worktree preferences.
+
+## Actions & Verification
+Verified all six entries in the parsed JSON. Two setup_claude runs each on fresh and existing temporary settings produced the expected array. No action named in the rules was performed.
+
+## Errors & Mistakes
+The initial temporary home inherited a mise shim without its trust state. A clean test environment used the system jq and left the personal mise configuration untouched.
+
+## Attempts & Outcomes
+The offline uv cache lacked tomlkit==0.13.2. A disposable uv cache with the pinned dependency let both setup functions run successfully.
+
+## Findings & Constraints
+$defaults stays first. The desktop automation allowance names explicit user requests. The merge replaces a prior local allow array with the tracked array. Runtime approval decisions were not exercised.
+
+## Relevant Files & Commits
+fd010e3 set the default permission mode to auto. lib/claude.sh merges the tracked settings.
+
+## Open Questions
+None
