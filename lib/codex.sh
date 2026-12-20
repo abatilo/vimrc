@@ -78,4 +78,7 @@ PY
   cp -R plugins/abatilo-core/skills/gh-stack ~/.codex/skills/
   cp -R plugins/abatilo-core/skills/git-commit ~/.codex/skills/
   cp -R plugins/abatilo-core/skills/repo-explore ~/.codex/skills/
+  cp -R plugins/abatilo-core/skills/trace-code ~/.codex/skills/
+  sed -e '/^argument-hint:/d' -e "s|for /trace-code |for \$trace-code |" \
+    plugins/abatilo-core/skills/trace-code/SKILL.md > ~/.codex/skills/trace-code/SKILL.md
 }
