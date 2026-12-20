@@ -17,6 +17,10 @@ approvals_reviewer = "auto_review"
 web_search = "live"
 service_tier = "fast"
 
+[memories]
+extract_model = "gpt-6.1-terra"
+consolidation_model = "gpt-6.2-sol"
+
 [features]
 hooks = true
 token_budget = false
