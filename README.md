@@ -51,8 +51,11 @@ that Claude Code saves on each machine. The merge does not remove a key from
 `~/.claude/settings.json` when the key leaves `claude_settings.json`. Run the
 installer again after an edit to `claude_settings.json`.
 
-Codex setup replaces personal skills with `repo-explore`, `gh-stack`, and
-`git-commit`. It preserves managed system and plugin skills. The Claude Code
-plugin supplies the same three skills. The plugin also supplies `cs-review`
-and its `fcis-reviewer`, `locality-reviewer`, and `state-machine-reviewer`
-agents, which are Claude Code only.
+The [Codex installer](lib/codex.sh) replaces personal skills with `gh-stack`,
+`git-commit`, `repo-explore`, `semantic-compression`, and `trace-code` from
+`abatilo-core`. It preserves managed system and plugin skills.
+
+In both Codex and Claude Code, `semantic-compression` uses `trace-code` to
+review the call trees affected by a change. Only Claude Code provides
+`cs-review` and its `fcis-reviewer`, `locality-reviewer`, and
+`state-machine-reviewer` agents.
