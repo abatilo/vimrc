@@ -1,0 +1,20 @@
+## Intent & Decisions
+Publish the existing removal of CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS separately from changes to the worktree, model, and permission defaults. The repository commits directly on master.
+
+## Actions & Verification
+The JSON parsed with unique keys. A fresh temporary home got no opt-in. An existing temporary home retained its "1" value after two setup_claude runs. The user's home was unchanged.
+
+## Errors & Mistakes
+The initial temporary home inherited a mise shim without its trust state. A clean test environment used the system jq and left the personal mise configuration untouched.
+
+## Attempts & Outcomes
+The offline uv cache lacked tomlkit==0.13.2. A disposable uv cache with the pinned dependency let both setup functions run successfully.
+
+## Findings & Constraints
+The merge in lib/claude.sh preserves unlisted keys in ordinary settings files. The live ~/.claude/settings.json here is a symlink to the tracked file and already reflected the user's edit. No Code Mode setting was added.
+
+## Relevant Files & Commits
+lib/claude.sh defines merge_json and setup_claude. The note on e0ab635 records the separate Code Mode reversal.
+
+## Open Questions
+None
