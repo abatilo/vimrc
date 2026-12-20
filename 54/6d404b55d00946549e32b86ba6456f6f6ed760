@@ -1,0 +1,25 @@
+## Intent & Decisions
+The user requested the reviewed semantic-compression skill in abatilo-core, a version bump, Codex installation and a direct push to master. The new skill warrants 0.37.0. The separate AGENTS.md proposal stays out of this commit.
+Review the behavior once it works. Use trace-code for every affected call tree. Describe the evidence reviewers should return so changes to trace-code step numbers do not change this skill. Keep review requests read-only.
+
+## Actions & Verification
+Installed just the new skill under ~/.codex/skills. The installed file, the reviewed draft and the committed source match byte for byte.
+Bash syntax, ShellCheck, git diff --check, the skill validator and the marketplace version check passed. Claude Code listed the skill. Its validator reported the same author, CLAUDE.md, license and icon findings on the parent.
+Ran setup_codex in temporary homes, including a repeat install with stale skill content, a managed file and a local setting. Verified all five personal skills, the trace-code adaptation, the AGENTS.md link and retention of the managed file and setting.
+Codex skills/list reported semantic-compression, trace-code and gh-stack enabled after setup and in an isolated home linked to the installed skills. This checked discovery without starting a model turn.
+
+## Errors & Mistakes
+Earlier drafts scoped the review too narrowly to the patch and then too widely to the whole repository. The user clarified that the diff identifies the roots for recursive tracing.
+
+## Attempts & Outcomes
+The repeat-install test used a synthetic local_settings table to check preservation. Codex ignored the unknown key as expected. A separate clean install passed discovery without that diagnostic.
+
+## Findings & Constraints
+The amount of code left after merging can fall even as a stack grows. Compare the result against the pre-feature base and the working implementation separately. Include unchanged descendants and check other callers for compatibility.
+The full setup function replaces personal skills and merges configuration, so only the new directory was installed in the live home. The skill needs no Codex-specific text conversion.
+
+## Relevant Files & Commits
+plugins/abatilo-core/CLAUDE.md defines the version policy. install.sh calls setup_codex. 058fb5c introduced trace-code and c74142b installed it in Codex. AGENTS.md still governs refactoring and approvals.
+
+## Open Questions
+None
