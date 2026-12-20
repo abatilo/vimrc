@@ -1,0 +1,20 @@
+## Intent & Decisions
+Commit the supplied worktree.baseRef preference independently of the other Claude settings.
+
+## Actions & Verification
+Parsed the JSON and verified baseRef was fresh after setup_claude ran twice on both fresh settings and settings that specified head. No Claude worktree was created.
+
+## Errors & Mistakes
+The initial temporary home inherited a mise shim without its trust state. A clean test environment used the system jq and left the personal mise configuration untouched.
+
+## Attempts & Outcomes
+The offline uv cache lacked tomlkit==0.13.2. A disposable uv cache with the pinned dependency let both setup functions run successfully.
+
+## Findings & Constraints
+This changes the tracked preference only. The installer merges the worktree table into existing settings.
+
+## Relevant Files & Commits
+lib/claude.sh supplies setup_claude. The note on fba9423 identifies the pending personal configuration edits.
+
+## Open Questions
+None
