@@ -65,5 +65,15 @@
   "crossSessionInbound": "accept",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Allow the usage of the codex-cu for desktop automation when explicitly asked for by the user",
+      "allow pr merges and gh stack merges",
+      "allow for model deployments and kubectl related commands for model deployments",
+      "patching files in devpods is always okay",
+      "allow cwic auth commands"
+    ]
+  },
   "fastMode": true
 }
