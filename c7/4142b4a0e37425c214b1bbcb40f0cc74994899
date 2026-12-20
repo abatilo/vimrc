@@ -1,0 +1,20 @@
+## Intent & Decisions
+Commit the existing installer change without modifying the shared plugin or the user's installed skills.
+
+## Actions & Verification
+Bash syntax, ShellCheck and git diff --check passed. Ran setup_codex twice in each of two temporary homes. Verified all four skills, the exact transformed SKILL.md and both unchanged trace-code reference files. No interactive skill invocation was attempted.
+
+## Errors & Mistakes
+The initial temporary home inherited a mise shim without its trust state. A clean test environment used the system jq and left the personal mise configuration untouched.
+
+## Attempts & Outcomes
+The offline uv cache lacked tomlkit==0.13.2. A disposable uv cache with the pinned dependency let both setup functions run successfully.
+
+## Findings & Constraints
+Only the installed copy loses argument-hint and uses $trace-code. The README still lists the three previously installed personal skills. This task publishes only the two files already edited by the user.
+
+## Relevant Files & Commits
+058fb5c added the source skill under plugins/abatilo-core/skills/trace-code. install.sh calls setup_codex. README.md describes the earlier skill list.
+
+## Open Questions
+None
