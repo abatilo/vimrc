@@ -17,7 +17,7 @@
   },
   "model": "opus",
   "worktree": {
-    "baseRef": "head"
+    "baseRef": "fresh"
   },
   "enabledPlugins": {
     "claude-code-wakatime@wakatime": true,
