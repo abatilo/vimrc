@@ -15,7 +15,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "claude-fable-5-2[1m]",
   "worktree": {
     "baseRef": "fresh"
   },
@@ -25,7 +25,20 @@
   },
   "feedbackDrafts": "notify",
   "alwaysThinkingEnabled": true,
-  "fastMode": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "low"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "low"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
   "askUserQuestionTimeout": "5m",
   "dialogExpiry": "5m",
   "pluginConfigs": {
@@ -51,5 +64,6 @@
   "remoteControlAtStartup": true,
   "crossSessionInbound": "accept",
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "fastMode": true
 }
