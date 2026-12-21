@@ -1,8 +1,11 @@
 ## Intent & Decisions
+The user explicitly named main for the push. The marketplace and GitHub default branch had previously followed master.
 The user requested native plugin installation and a local environment update. Use the same checkout that supplies AGENTS.md, avoid a network fetch during setup and leave unrelated skills in place. The repository uses conventional commits directly on master.
 
 ## Actions & Verification
 Added the real Codex marketplace and plugin by CLI without rerunning the full dotfile installer. Compared parsed config before and after. Only the requested two entries changed. The real app server reported all six plugin skills and the three older standalone copies before migration.
+After checking every legacy skill file against Git, moved the three standalone directories into a backup outside the active skill directory. The live Codex app server then reported exactly the six namespaced plugin skills and no legacy duplicates in the checkout and an unrelated directory.
+Published c3a95cb, 1eb8524 and e5682cd to the explicitly named main branch and pushed the commit notes. The remote had only master as its default. No change to the remote default or to the content of master. The checkout now tracks origin/main. Reinstalled the published GitHub main package in temporary Codex and Claude Code profiles, then updated the user's existing Claude marketplace to follow main with automatic updates preserved. Claude reported an upgrade from 0.36.2 to 0.38.0. Both active installs matched every tracked plugin file. Checked all seven workflow links in each client and verified no unrelated settings, plugins or marketplaces changed.
 Bash syntax, ShellCheck and the diff check passed. Ran install.sh twice in a temporary home, plus setup_codex twice with a custom CODEX_HOME containing a space. Verified settings, both shared instruction links, personal skills including a same-name file, managed skills and every plugin file. Missing and incompatible CLI tests stopped before replacing the sentinel .gitconfig. A conflicting marketplace failed before installing the wrong source. Version upgrades and repeated registrations worked with the installed CLI.
 
 ## Errors & Mistakes
@@ -11,8 +14,12 @@ None
 ## Attempts & Outcomes
 The sandbox blocked PyPI during initial setup. A temporary uv cache populated with the pinned tomlkit on an approved network run allowed offline repeat tests. Running the entire setup in the real home would have overwritten unrelated model and service tier preferences, so only plugin commands ran there.
 
+A fresh Claude test profile had an explicit source declaration which prevented changing branches directly. A second test representing the actual existing source registration had no such declaration and accepted the branch. Claude dropped the previous autoUpdate field on re-registration, so the existing true value was restored and verified.
+
 ## Findings & Constraints
 The CLI installs a cached snapshot and re-adding the same local marketplace is idempotent. The marketplace name cannot identify two sources at the same time. A broad removal of ~/.codex/skills would destroy personal work. Treat old copies as a one-time local migration, outside this installer. The existing git-commit and gh-stack matched HEAD. The existing repo-explore was the revision preceding b27c0a0.
+
+For this release, unqualified GitHub installs still follow master. Request main explicitly when installing from GitHub. Codex on this machine reads the local marketplace and installs a snapshot. Claude Code follows the GitHub main branch.
 
 ## Relevant Files & Commits
 .claude-plugin/marketplace.json supplies the marketplace name and path. 1eb8524 makes the package portable. c74142b and 546d404 explain the former hand-selected installs and trace-code rewrite. 794afc6 sets the tracked memory model preferences.
