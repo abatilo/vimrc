@@ -154,7 +154,7 @@ git for-each-ref --sort=-creatordate --format '%(refname:short) %(creatordate:sh
 
 ### Dirty Working Directory
 
-If local changes exist (shouldn't happen, but possible):
+If local changes exist, show the user `git status` and ask before you discard them, because Git cannot restore them:
 
 ```bash
 cd ~/.cache/repo-explore/repos/<owner>/<repo>
@@ -171,6 +171,8 @@ git clean -fd
 
 This is normal when checking out tags. Not an error.
 
+Ask the user before you delete a clone that you did not create in this session.
+
 ```bash
 # Verify you're on expected commit
 git describe --tags --always
@@ -178,7 +180,7 @@ git describe --tags --always
 
 ### Failed Checkout
 
-If checkout fails due to conflicts:
+If checkout fails due to conflicts, ask before you force it, because a forced checkout discards local changes:
 
 ```bash
 cd ~/.cache/repo-explore/repos/<owner>/<repo>
@@ -189,7 +191,7 @@ git checkout -f <tag-or-branch>
 
 ### Corrupted Repository
 
-If git commands fail or repo seems broken:
+If git commands fail or repo seems broken, ask the user before you delete the clone:
 
 ```bash
 # Remove and re-clone
@@ -203,6 +205,8 @@ git clone https://github.com/<owner>/<repo>.git ~/.cache/repo-explore/repos/<own
 ### Network Issues
 
 If fetch/clone fails:
+
+Run this only when the user asks to clear the cache.
 
 ```bash
 # Check if GitHub is accessible
