@@ -513,12 +513,6 @@ is the approval.
   force-push that replaces only commits that you created in this session
   does not need approval, even when the pull request of the branch is under
   review.
-- Changing a file, a setting, or a service outside the repository. This
-  includes commenting on an issue, commenting on any pull request, and
-  editing a pull request that you did not open. A file that a build tool or
-  a package manager writes to its own cache is not such a change. The list
-  below names the changes to pull
-  requests and branches that do not need approval.
 
 These actions do not need approval:
 
