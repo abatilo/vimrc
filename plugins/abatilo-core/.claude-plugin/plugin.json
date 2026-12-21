@@ -1,5 +1,5 @@
 {
   "name": "abatilo-core",
-  "version": "0.38.6",
+  "version": "0.38.7",
   "description": "Skills for tracing code, reviewing design, simplifying changes, and working with Git."
 }
