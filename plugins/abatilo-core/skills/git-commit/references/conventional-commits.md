@@ -10,9 +10,6 @@ This reference provides detailed guidance on the Conventional Commits specificat
 - [Breaking Changes](#breaking-changes)
 - [Body Guidelines](#body-guidelines)
 - [Footer Conventions](#footer-conventions)
-- [Detection Heuristics](#detection-heuristics)
-- [Common Mistakes](#common-mistakes)
-- [Tools & Automation](#tools--automation)
 
 ## Specification Overview
 
@@ -127,53 +124,3 @@ Co-authored-by: Name <email@example.com>
 ```
 Reviewed-by: Name <email@example.com>
 ```
-
-## Detection Heuristics
-
-When analyzing a project's git history to detect conventional commits usage:
-
-1. **Check the last 20-30 commits**
-2. **Look for type prefixes**: `feat:`, `fix:`, `docs:`, etc.
-3. **Check consistency**: If 80%+ use the format, follow it
-4. **Note variations**: Some projects use `feat():` with empty scope, others never use scope
-
-### Detection Regex
-
-```regex
-^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\(.+\))?!?:\s.+
-```
-
-## Common Mistakes
-
-### Incorrect
-
-```
-feat added new feature          # Missing colon
-Feat: add new feature          # Type should be lowercase
-feat: Add new feature.         # Subject shouldn't end with period
-feat: added new feature        # Should use imperative mood
-```
-
-### Correct
-
-```
-feat: add new feature
-```
-
-## Tools & Automation
-
-Conventional Commits enable:
-
-- **Automatic changelog generation**
-- **Semantic versioning automation**
-- **Filtering commits by type**
-- **Triggering CI/CD pipelines based on commit type**
-
-### Semantic Versioning Mapping
-
-| Commit Type | Version Bump |
-|-------------|--------------|
-| `fix` | PATCH (0.0.X) |
-| `feat` | MINOR (0.X.0) |
-| `BREAKING CHANGE` | MAJOR (X.0.0) |
-| Other types | No version bump |

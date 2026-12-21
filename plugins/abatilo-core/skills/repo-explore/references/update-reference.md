@@ -7,7 +7,6 @@ Instructions for updating, refreshing, and managing cached repositories.
 - [Repository Location](#repository-location)
 - [Common Update Operations](#common-update-operations)
 - [When to Update](#when-to-update)
-- [Checking Current State](#checking-current-state)
 - [Troubleshooting](#troubleshooting)
 - [Cache Management](#cache-management)
 - [Best Practices](#best-practices)
@@ -100,56 +99,6 @@ git checkout <commit-sha>
 2. **Historical investigation**: Looking at specific past version intentionally
 3. **Just cloned**: Repo was freshly cloned this session
 
-## Checking Current State
-
-### What version am I on?
-
-```bash
-cd ~/.cache/repo-explore/repos/<owner>/<repo>
-
-# Show current commit
-git rev-parse HEAD
-
-# Show current branch/tag
-git describe --tags --always
-
-# Show if on a tag exactly
-git describe --tags --exact-match 2>/dev/null || echo "Not on a tag"
-
-# Show current branch (if any)
-git branch --show-current
-```
-
-### How old is my checkout?
-
-```bash
-cd ~/.cache/repo-explore/repos/<owner>/<repo>
-
-# Last fetch time (approximate via FETCH_HEAD)
-stat -f "%Sm" .git/FETCH_HEAD 2>/dev/null || stat -c "%y" .git/FETCH_HEAD 2>/dev/null
-
-# Last commit date in current checkout
-git log -1 --format="%ci"
-```
-
-### What tags are available?
-
-```bash
-cd ~/.cache/repo-explore/repos/<owner>/<repo>
-
-# List all tags
-git tag -l
-
-# List recent tags (sorted by version)
-git tag -l | sort -V | tail -20
-
-# List tags matching a pattern
-git tag -l "v1.*"
-
-# Show tag with date
-git for-each-ref --sort=-creatordate --format '%(refname:short) %(creatordate:short)' refs/tags | head -20
-```
-
 ## Troubleshooting
 
 ### Dirty Working Directory
@@ -170,8 +119,6 @@ git clean -fd
 ### Detached HEAD State
 
 This is normal when checking out tags. Not an error.
-
-Ask the user before you delete a clone that you did not create in this session.
 
 ```bash
 # Verify you're on expected commit
@@ -206,8 +153,6 @@ git clone https://github.com/<owner>/<repo>.git ~/.cache/repo-explore/repos/<own
 
 If fetch/clone fails:
 
-Run this only when the user asks to clear the cache.
-
 ```bash
 # Check if GitHub is accessible
 curl -I https://github.com
@@ -238,11 +183,15 @@ du -sh ~/.cache/repo-explore/repos/*/* 2>/dev/null | sort -h
 
 ### Remove a Specific Repo
 
+Ask the user before you delete a clone that you did not create in this session.
+
 ```bash
 rm -rf ~/.cache/repo-explore/repos/<owner>/<repo>
 ```
 
 ### Clear Entire Cache
+
+Run this only when the user asks to clear the cache.
 
 ```bash
 rm -rf ~/.cache/repo-explore/repos/

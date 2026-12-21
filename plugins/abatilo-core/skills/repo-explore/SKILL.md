@@ -53,7 +53,7 @@ Before exploring, check if this repo is a dependency in the current working dire
 
 Consult `references/version-detection.md` for:
 - Which dependency files to check
-- How to extract versions from each format
+- Which file holds the resolved version
 - How to map versions to git tags
 
 If a matching version is found:
