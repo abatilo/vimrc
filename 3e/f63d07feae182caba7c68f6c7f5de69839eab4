@@ -1,0 +1,20 @@
+## Intent & Decisions
+The edit was already uncommitted in the checkout. The user asked to commit all changes.
+
+## Actions & Verification
+jq parsed the file. The installer was not run.
+
+## Errors & Mistakes
+None
+
+## Attempts & Outcomes
+None
+
+## Findings & Constraints
+The change also adds an empty claude-sonnet-5-6 entry and moves fastMode. The values stay as the checkout had them.
+
+## Relevant Files & Commits
+None
+
+## Open Questions
+The reason for the model switch was not stated.
