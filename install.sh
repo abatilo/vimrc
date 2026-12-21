@@ -14,7 +14,6 @@ command -v uv >/dev/null 2>&1 || {
   exit 1
 }
 
-# Delete old stuff
 rm -rf \
   ~/.config/nvim \
   ~/.editorconfig \
@@ -28,19 +27,15 @@ rm -f \
   ~/.config/ghostty/config \
   ~/.config/gh-dash/config.yml
 
-# Create nvim directory
 mkdir -p ~/.config/
 ln -s "$PWD/nvim/" ~/.config/nvim
 
 ln -s "$PWD/.vsnip/" ~/.vsnip
 
-# Set a default global .gitconfig
 ln -s "$PWD/.gitconfig_global" ~/.gitconfig
 
-# Set a default global .gitignore
 ln -s "$PWD/.gitignore_global" ~/.gitignore
 
-# Install a default global .editorconfig
 ln -s "$PWD/.editorconfig_global" ~/.editorconfig
 
 mkdir -p ~/.config/ghostty
@@ -52,7 +47,6 @@ ln -s "$PWD/gh-dash-config.yml" ~/.config/gh-dash/config.yml
 setup_claude
 setup_codex
 
-# Ensure trailing newline before appending
 [ -z "$(tail -c1 ~/.zshrc)" ] || echo "" >>~/.zshrc
 grep -q "# vim related" ~/.zshrc || echo "# vim related" >>~/.zshrc
 grep -q "set -o vi" ~/.zshrc || echo "set -o vi" >>~/.zshrc
