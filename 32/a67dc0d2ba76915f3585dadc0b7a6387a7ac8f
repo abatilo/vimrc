@@ -1,0 +1,21 @@
+## Intent & Decisions
+The user asked to delete it.
+
+## Actions & Verification
+A search found no other file that refers to bd-drain or epic-drain.
+
+## Errors & Mistakes
+None
+
+## Attempts & Outcomes
+None
+
+## Findings & Constraints
+Plugin version bumped to 0.38.7, as the plugin CLAUDE.md requires.
+The plugin has no commands or hooks.
+
+## Relevant Files & Commits
+None
+
+## Open Questions
+None
