@@ -63,8 +63,9 @@ git add internal/api/routes.go internal/api/handlers.go
 git commit -m "Add user API routes"
 ```
 
-Multiple commits per branch are fine. What matters is that every commit in a branch serves the same
-concern, and that a change belonging to a different concern goes in a different branch.
+Prefer one commit per branch, unless repository rules or the user say
+otherwise. Every commit in a branch must serve the same concern, and a change
+that belongs to a different concern goes in a different branch.
 
 Note that `gh stack add <branch>` without `-Am` does not touch the working tree, so uncommitted
 changes carry over to the new branch. Commit or stash first if you want the new layer to start clean.

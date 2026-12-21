@@ -69,9 +69,10 @@ conventions:
    subject; the body can use normal prose
 6. **Wrap the body at 72 characters** - Git does not wrap text, so wrap it
    by hand
-7. **Use the body to explain what and why, not how** - Describe the problem,
-   the previous behavior, why the change fixes it, and any side effects or
-   consequences a reader would not expect. The code already shows how
+7. **Use the body to explain why, not how** - Say in a few sentences why the
+   change exists and any consequence that a reader would not expect. The code
+   already shows how. Put longer design detail where the repository's rules
+   put it, such as a commit note
 
 Not every commit needs a body. When the subject says everything, such as
 `Fix typo in user guide introduction`, omit the body. When the change needs
