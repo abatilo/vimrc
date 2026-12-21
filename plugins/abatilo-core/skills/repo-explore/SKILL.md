@@ -13,7 +13,7 @@ allowed-tools:
 
 # Repo Explore Skill
 
-Explore external GitHub repositories by cloning them locally and using the Explore agent for comprehensive codebase analysis.
+Explore external GitHub repositories by cloning them locally and reading the code.
 
 ## Cache Location
 
@@ -69,27 +69,13 @@ Common tag formats to try:
 - `release-1.2.3`
 - `release/1.2.3`
 
-### 5. Explore with Explore Agent
+### 5. Explore
 
-Use the Agent tool with `subagent_type=Explore` to answer questions about the repository, rather than browsing files yourself. The Explore agent is optimized for:
-- Finding files by patterns
-- Searching code for keywords
-- Understanding codebase architecture
-- Answering questions about how code works
-
-Example:
-```
-Agent(
-  subagent_type="Explore",
-  prompt="""In ~/.cache/repo-explore/repos/owner/repo/, find how authentication is implemented.
-
-Requirements for your response:
-- Include code snippets with file paths and line numbers
-- Show key type definitions and function signatures
-- End with a 'Key Files for Further Exploration' table with columns: File, Purpose, Start Here If...
-"""
-)
-```
+Answer the question by searching and reading the clone yourself. This skill
+already runs in a forked context. Start a subagent only when the question
+splits into independent searches that are each large, and give each one the
+clone path, its part of the question, and a request for `path:line`
+locations.
 
 ### 6. Response Format Requirements
 
