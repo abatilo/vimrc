@@ -15,7 +15,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "claude-fable-5-2[1m]",
+  "model": "sonnet",
   "worktree": {
     "baseRef": "fresh"
   },
@@ -37,8 +37,10 @@
     },
     "claude-fable-5-2": {
       "effortLevel": "high"
-    }
+    },
+    "claude-sonnet-5-6": {}
   },
+  "fastMode": true,
   "askUserQuestionTimeout": "5m",
   "dialogExpiry": "5m",
   "pluginConfigs": {
@@ -74,6 +76,5 @@
       "patching files in devpods is always okay",
       "allow cwic auth commands"
     ]
-  },
-  "fastMode": true
+  }
 }
