@@ -1,0 +1,21 @@
+## Intent & Decisions
+The user ran /claude-api prompt-audit and chose to include its proposed diff in this push to origin/main.
+
+## Actions & Verification
+Checked by reading the diff. No behavior test or skill trigger eval was run.
+
+## Errors & Mistakes
+The audit ran on local master, which was 3 commits behind origin/main, so the diff had to be re-applied to main.
+
+## Attempts & Outcomes
+None
+
+## Findings & Constraints
+Plugin version bumped to 0.38.6, as the plugin CLAUDE.md requires.
+Kept the tag lookup order, version range handling, monorepo tag formats and the Go pseudo-version rule.
+
+## Relevant Files & Commits
+None
+
+## Open Questions
+None
