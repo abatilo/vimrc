@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
 setup_codex() {
-  uv run --no-project --with tomlkit==0.13.2 python - ~/.codex/config.toml <<'PY'
+  local codex_home=${CODEX_HOME:-"$HOME/.codex"}
+
+  uv run --no-project --with tomlkit==0.13.2 python - "$codex_home/config.toml" <<'PY'
 import sys
 from pathlib import Path
 
@@ -67,18 +69,7 @@ if updated != original:
     path.write_text(updated)
 PY
 
-  rm -rf ~/.codex/skills/*
-
-  mkdir -p ~/.codex
-  rm -f ~/.codex/AGENTS.md
-  ln -s "$PWD/AGENTS.md" ~/.codex/AGENTS.md
-
-  mkdir -p ~/.codex/skills
-  cp -R plugins/abatilo-core/skills/gh-stack ~/.codex/skills/
-  cp -R plugins/abatilo-core/skills/git-commit ~/.codex/skills/
-  cp -R plugins/abatilo-core/skills/repo-explore ~/.codex/skills/
-  cp -R plugins/abatilo-core/skills/semantic-compression ~/.codex/skills/
-  cp -R plugins/abatilo-core/skills/trace-code ~/.codex/skills/
-  sed -e '/^argument-hint:/d' -e "s|for /trace-code |for \$trace-code |" \
-    plugins/abatilo-core/skills/trace-code/SKILL.md > ~/.codex/skills/trace-code/SKILL.md
+  ln -sfn "$PWD/AGENTS.md" "$codex_home/AGENTS.md"
+  codex plugin marketplace add "$PWD" || return 1
+  codex plugin add abatilo-core@abatilo-plugins
 }

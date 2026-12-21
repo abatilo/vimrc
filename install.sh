@@ -4,13 +4,16 @@ set -eu
 source lib/claude.sh
 source lib/codex.sh
 
-# Preflight checks
 command -v jq >/dev/null 2>&1 || {
   echo "jq is required but not found"
   exit 1
 }
 command -v uv >/dev/null 2>&1 || {
   echo "uv is required but not found"
+  exit 1
+}
+codex plugin add --help >/dev/null 2>&1 || {
+  echo "A Codex CLI that supports 'codex plugin add' is required" >&2
   exit 1
 }
 
