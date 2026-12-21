@@ -75,8 +75,9 @@ Use the cheapest tool that answers the question:
 - Run that one test with coverage, and list the lines that it executed.
   Coverage of a single test is a cheap execution trace in almost every
   language.
-- Add temporary log lines or use a debugger when the order of events or a
-  value matters. Remove the log lines before you finish.
+- When the order of events or a value matters, use a debugger. When the task
+  includes a change, you may add temporary log lines instead. Remove the log
+  lines before you finish.
 - Use a profiler or an execution tracer only when the question is about
   time, blocking, or concurrency.
 
@@ -159,11 +160,10 @@ When the answers point to a different place, move the change.
 
 ### 8. Separate the change from any refactor that enables it
 
-Refactor only where the present structure makes this change, or its
-verification, harder in a way that you can name. A count of code smells is
-not a reason: the research finds no consistent link between smells and
-maintenance effort. State which later change becomes simpler after the
-refactor.
+Restructure only what the change or its verification cannot be done without,
+and name what needs it. Any other refactor needs the permission of the
+repository's rules. A count of code smells is not a reason: the research finds
+no consistent link between smells and maintenance effort.
 
 Keep the refactor and the change in behavior in separate commits, with the
 refactor first. Follow the commit and branch rules of the repository.
