@@ -1,0 +1,22 @@
+## Intent & Decisions
+The user requested cs-review, trace-code and semantic-compression in Codex and Claude Code with generic instructions wherever possible. Version 0.38.0 adds review support without a second manifest, a second copy of the guides or an extra model configuration.
+
+## Actions & Verification
+Fetched missing Git notes. Tested the package in temporary Codex and Claude Code profiles. Installed the local checkout in the real Codex profile. Only its marketplace and plugin settings changed.
+The Codex skill validator passed for all three skills. Claude Code 2.1.337 validated the marketplace, plugin, skills and agents with existing advisory findings about metadata, CLAUDE.md, license and icon. Claude initialization returned six plugin commands and three registered agents. Codex 0.174.0 discovered the six namespaced skills from two working directories.
+For all three skills in both clients, a local test endpoint received the full skill body and the argument. No model response was requested from a provider. An independent review of a staged booking file used all three installed guides and the index despite different working tree contents. A second independent test followed the bundled tracing instructions to find duplicated shipping rules in an unchanged file. Both reviewers worked alone. Live execution of the three named Claude agents was not tested.
+
+## Errors & Mistakes
+A first edit left an extra blank line at the end of cs-review. The diff check caught it before staging.
+
+## Attempts & Outcomes
+The Codex validator rejected argument-hint on the original cs-review and trace-code. Both clients pass arguments without a placeholder. The sandbox blocked a loopback listener and the live app server initialization. Approved checks outside the sandbox succeeded.
+
+## Findings & Constraints
+The existing Claude marketplace and plugin layout installs through both CLIs. Standalone Codex roles use a different format. The Markdown bodies of the registered Claude agents also serve as the portable review guides. Keep the model and effort declarations for native Claude execution. The generic skill uses normal client permissions in place of a client-specific tool allowlist. A review of a staged file must read the index. Follow relative links from the installed SKILL.md, independent of the target repository.
+
+## Relevant Files & Commits
+plugins/abatilo-core/CLAUDE.md sets version policy. 4d39657 and b06b77a explain review roles. 73058d3 specifies the verified prose report. adf6a53 preserves Claude model choices. 058fb5c and 546d404 explain the tracing and semantic compression scopes.
+
+## Open Questions
+None
