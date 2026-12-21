@@ -1,76 +1,81 @@
 ---
 name: cs-review
-description: "Code style review of a diff against Functional Core, Imperative Shell, Locality of Behaviour, and explicit state machines. Runs the fcis-reviewer, locality-reviewer, and state-machine-reviewer agents in parallel, verifies their findings, and reports one merged review. Use for /cs-review, a code style review, or a review of purity, effect placement, core and shell boundaries, action at a distance, code layout, or state hidden in flags and status fields. Correctness review belongs to /code-review."
-argument-hint: "[PR number, branch, commit SHA, 'staged', or path; default: current branch and working tree]"
-allowed-tools:
-  - Bash(git:*)
-  - Bash(gh:*)
-  - Read
-  - Glob
-  - Grep
-  - Agent
+description: >
+  Review code style and design in a change or file. Use for questions about
+  purity, where effects belong, how far code is from what triggers it, or
+  state hidden in flags and status fields. Verify and merge findings from
+  three focused reviews.
 ---
 
 # Code style review
 
-This review checks design, not correctness. Three agents each apply one
-principle:
-
-- `abatilo-core:fcis-reviewer` checks Functional Core, Imperative Shell.
-- `abatilo-core:locality-reviewer` checks Locality of Behaviour.
-- `abatilo-core:state-machine-reviewer` checks for implicit state machines
-  that should be explicit.
-
-The review target is: $ARGUMENTS
+Review design. Leave general correctness checks to a separate review.
+Keep the review read-only. Make edits only if the user requests them.
 
 ## 1. Resolve the target
 
-Choose the commands that produce the diff:
+Use the target in the user's request or skill arguments. When the user
+omits the target, review the current branch and working tree.
 
 | Target | Commands |
 |:--|:--|
-| PR number | `gh pr diff <n>`, `gh pr view <n>` |
+| Pull request | Read the diff and description, for example with `gh pr diff <n>` and `gh pr view <n>` |
 | Branch | `git diff <base>...<branch>` |
 | Commit SHA | `git show <sha>` |
 | `staged` | `git diff --cached` |
 | Path | `git diff <base> -- <path>`; when the path has no changes, review the file as it is |
-| Empty | `git diff <base>...HEAD` and `git diff HEAD` together |
+| Current branch and working tree | `git diff <base>...HEAD` and `git diff HEAD` together |
 
-Find `<base>` with `git merge-base HEAD origin/HEAD`, or fall back to the
-default branch. When the diff is empty, tell the user and stop.
+When a command needs a base, use the merge base of the target branch and
+the default branch, for example `git merge-base HEAD origin/HEAD` for the
+current branch. Use the local default branch if there is no remote.
 
-Run the commands once to confirm the diff is not empty and to list the
-changed files. Do not paste the diff into the agent prompts; the agents run
-the commands themselves.
+Check the diff and list the changed files. If the diff is empty, stop
+and tell the user unless they requested a file review. Read and cite the
+target revision, including the index for staged changes.
 
-## 2. Run the agents
+## 2. Review each principle
 
-Start all three agents in one message so they run in parallel. Give each
-the same prompt:
+Use all three reviewer guides. Resolve the links relative to this
+`SKILL.md` in the installed plugin.
+
+- [fcis-reviewer](../../agents/fcis-reviewer.md) checks Functional Core,
+  Imperative Shell (FCIS).
+- [locality-reviewer](../../agents/locality-reviewer.md) checks Locality
+  of Behaviour.
+- [state-machine-reviewer](../../agents/state-machine-reviewer.md) checks
+  for implicit state machines that should be explicit.
+
+When delegation is available and authorized, start the three reviews in
+parallel. Use the plugin's registered reviewers by name when available.
+For a general-purpose reviewer, pass the absolute path to its guide.
+When working alone, apply each guide yourself in a separate pass. In both
+cases, follow the Markdown body and ignore the tool and model metadata.
+
+Give each reviewer the same context and let them read the diff directly.
 
 ```
 Review target: <target as the user gave it>
-Diff commands: <the exact commands from step 1>
+Diff or file: <the exact commands or source from step 1>
 Changed files: <list>
 Context: <PR title and description, or the latest commit subjects>
 ```
 
 ## 3. Verify every finding
 
-The agents can be wrong. For each finding:
+For each finding:
 
 1. Read the cited lines. For locality findings, also read the cited source
    lines. For state machine findings, also read the cited writers.
 2. Confirm that the code matches the evidence and that the rule applies.
-3. Drop the finding when the code does not match, when the change did not
-   introduce or extend the problem, or when the suggested change would
-   break behavior.
+3. Drop the finding when the code does not match or the suggestion would
+   break behavior. For a diff, also drop problems the change did not
+   introduce or extend.
 
-When the agents conflict, resolve the conflict with this rule: a shell
-that calls a well-named core function with explicit arguments satisfies
-all three principles. An explicit state machine is a pure transition
-function in the core, and the shell performs the effects it returns. Keep
-the recommendation that reaches that shape.
+When recommendations conflict, prefer a design where the shell calls a
+well-named core function with explicit arguments. An explicit state
+machine is a pure transition function in the core. The shell performs
+the effects it returns.
 
 ## 4. Report
 
@@ -116,5 +121,3 @@ After the findings, give the FCIS effect inventory and the state inventory
 for the changed units as tables. End with the findings you dropped in step
 3, one sentence each, that say what the agent claimed and why the claim
 did not hold.
-
-Do not edit code unless the user asks.

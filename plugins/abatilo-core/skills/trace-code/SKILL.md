@@ -1,25 +1,17 @@
 ---
 name: trace-code
 description: >
-  Traces one behavior through an unfamiliar or large codebase and builds a
-  small, evidence-backed map of the code that implements it: the entry point,
-  the execution path, the state changes, the other callers, the files that
-  history shows changing together, and the tests that cover it. Use this skill
-  whenever the user asks how something works, where a behavior is implemented,
-  where a value is set or validated, what calls a function, what a change will
-  affect, where a new feature or a fix belongs, or whether a refactor is safe,
-  and before any change to code that you do not already understand. Also use
-  for /trace-code and for requests to "trace", "walk through", "follow",
-  "map", or "understand" a request, a code path, a job, or a failure.
-argument-hint: "[the behavior, question, or planned change to trace]"
+  Trace one behavior from its entry point through calls, state changes,
+  effects, and tests. Use to explain how code works, find callers or
+  validation, investigate a failure, assess the impact of a change, or
+  decide where a fix belongs. Use before changing unfamiliar code.
 ---
 
 # Trace code
 
-Understand one behavior of a codebase well enough to explain it or to change
-it safely. The method narrows the search in steps: start from one concrete
-behavior, find a few places in the code, follow the path, and then check the
-path against the rest of the code and against the history.
+Start with the behavior, question, or planned change in the user's request
+or skill arguments. Follow one concrete path and check it against other
+callers, tests, and history.
 
 Do not try to understand the whole system. In recorded work sessions of
 developers, most of the files that they opened had nothing to do with the
@@ -88,8 +80,8 @@ Use the cheapest tool that answers the question:
 - Use a profiler or an execution tracer only when the question is about
   time, blocking, or concurrency.
 
-For Go commands, and for a behavior that crosses services, read
-`references/runtime-tracing.md`.
+For Go commands or behavior that crosses services, read the
+[runtime tracing guide](references/runtime-tracing.md) next to this skill.
 
 When the scenario cannot run, for example because it needs infrastructure
 that you do not have, say so in the report and build the path by reading the
@@ -233,4 +225,4 @@ next change.
 The steps combine findings from research on how developers understand and
 change code. The single steps have support from studies, and the sequence as
 a whole has not been tested as one procedure. Step 7 is a design judgment.
-For the sources of each step, read `references/evidence.md`.
+For the sources of each step, read the [evidence](references/evidence.md).

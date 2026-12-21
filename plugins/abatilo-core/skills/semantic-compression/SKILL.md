@@ -1,10 +1,9 @@
 ---
 name: semantic-compression
 description: >
-  Review a working feature or pull request stack for semantic compression,
-  impact density, or value density. Recursively trace the affected call
-  trees, including existing code outside the diff. Find simpler ways to
-  preserve the old behavior and deliver the feature together.
+  Review a working change or a stack of changes for semantic compression,
+  impact density, or value density. Trace the affected call trees beyond
+  the diff to find simpler ways to support both existing and new behavior.
 ---
 
 # Semantic compression
@@ -26,8 +25,8 @@ Handle any conflict with a requirement as a separate defect.
 
 ## Find the roots
 
-Use the combined diff of the stack to locate affected files. If the user
-specifies one behavior, select only the roots for that behavior. Identify
+Compare the working version with its base. For a stack, use the combined
+diff. If the user specifies one behavior, select only its roots. Identify
 the functions, call sites, and registrations that changed behavior. For
 data or configuration changes, find the code that consumes the changed
 values. Include the old paths that the working version replaces.
@@ -39,13 +38,16 @@ these roots to understand how the behavior is triggered.
 
 ## Review the affected call trees
 
-Use `trace-code` for every affected call tree. Reuse existing traces
-that cover the same revisions and behavior.
+Follow the bundled [trace-code skill](../trace-code/SKILL.md) for every
+affected call tree. Resolve skill links relative to this `SKILL.md`.
+Use the tracing method to gather evidence for one combined review. Reuse
+traces that cover the same revisions and behavior.
 
 When the trees contain independent branches and delegation is available
 and authorized, assign each branch to a read-only reviewer in parallel.
-Give reviewers the same revisions and requirements. Otherwise, review
-the branches yourself.
+Give each reviewer its root, the same revisions and requirements, and the
+resolved path to the tracing instructions. Otherwise, review the branches
+yourself.
 
 Each reviewer should explain how the assigned behavior works and what
 could make it simpler. Follow calls recursively from the assigned root
@@ -67,12 +69,12 @@ Return a concise account of the following, with source locations.
   concrete edit it would make easier, and a test that could disprove it.
 
 Even when no local simplification helps, report the behavior and shared
-decisions so the lead agent can compare them across branches.
+decisions for comparison across branches.
 
 ## Compare the paths
 
-The lead agent compares the traces from the leaves back to their common
-callers. Could one change in a caller remove work from several branches?
+Compare the traces from the leaves back to their common callers.
+Could one change in a caller remove work from several branches?
 Could a simpler representation handle both old and new cases? Consider
 unchanged code anywhere in the affected trees.
 
@@ -85,10 +87,10 @@ weaken checks, hide distinct rules, or move the same complexity elsewhere.
 For a read-only review, recommend the order below. Distinguish checks you
 ran from checks you propose. Stop after the report.
 
-For implementation, the lead agent chooses where each change belongs,
-makes the edits, and verifies behavior along the affected paths. Use
-`gh-stack` for stack operations. Follow the rules for approvals, commits,
-and notes.
+For implementation, choose where each change belongs, make the edits,
+and verify behavior along the affected paths. Follow the repository's
+rules for approvals, commits, and notes. For GitHub stack operations,
+use the bundled [gh-stack skill](../gh-stack/SKILL.md).
 
 1. If existing behavior lacks tests that would catch a regression in the
    proposed refactor, add those tests first and run them on the base.
