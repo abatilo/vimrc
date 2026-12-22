@@ -10,8 +10,8 @@ from pathlib import Path
 import tomlkit
 
 settings = tomlkit.parse('''
-model = "gpt-6.1-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "persistent"
 file_opener = "none"
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
