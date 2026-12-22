@@ -40,7 +40,6 @@ enabled = true
 [tui]
 animations = false
 fullscreen_transcript = false
-whimsy = false
 vim_mode_default = true
 
 [shell_environment_policy]
@@ -63,6 +62,7 @@ path = Path(sys.argv[1]).expanduser()
 original = path.read_text() if path.exists() else ""
 config = tomlkit.parse(original)
 merge_settings(config, settings)
+config["tui"].pop("whimsy", None)
 updated = tomlkit.dumps(config)
 if updated != original:
     path.parent.mkdir(parents=True, exist_ok=True)
