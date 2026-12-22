@@ -1,0 +1,21 @@
+## Intent & Decisions
+The user asked for the dotfiles installer to default to Persistent mode and for a commit directly on main. Use gpt-6.3-astra with persistent reasoning. Keep the existing fast tier and the independent memory models.
+
+## Actions & Verification
+Used the Git identity from .gitconfig_global for this commit only. The available Git configuration lacked an identity and this machine did not have the usual SSH signing key. No change to the user's Git settings.
+Verified Bash syntax, ShellCheck 0.11.0 and git diff --check. Ran the full installer twice in a fresh temporary home and setup_codex twice in a custom CODEX_HOME with an old configuration. Both retained identical configuration bytes on the second run. Strict startup and new ephemeral chats reported gpt-6.3-astra and persistent for fresh, upgraded and live profiles. No model prompt was sent.
+
+## Errors & Mistakes
+None
+
+## Attempts & Outcomes
+The merge preserved comments, unrelated settings and the existing fast tier. It made no change to a copy of the live file. The live file already used the requested model and effort, so there was no reason to run the full dotfiles installer in the real home.
+
+## Findings & Constraints
+The catalog bundled with Codex 0.179.0 lists persistent for gpt-6.3-astra and omits it for gpt-6.1-sol. The config reports service_tier as fast and the app server reports the corresponding thread tier as priority.
+
+## Relevant Files & Commits
+install.sh sources lib/codex.sh and calls setup_codex. b9967ef selected the former model and reasoning effort. 794afc6 configures the separate memory models. 7cede5c removes tui.whimsy on upgrades so strict startup succeeds.
+
+## Open Questions
+None
