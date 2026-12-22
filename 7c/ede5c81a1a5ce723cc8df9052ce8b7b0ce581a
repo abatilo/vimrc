@@ -1,0 +1,21 @@
+## Intent & Decisions
+The user asked to remove tui.whimsy and commit directly to main. Remove it from both the defaults and existing Codex configurations. Keep the model selection in a separate commit.
+
+## Actions & Verification
+Removed only the obsolete setting from the live user configuration and preserved the file permissions. Used the Git identity in .gitconfig_global for this commit only. The active Git configuration lacks an identity and the usual SSH signing key was unavailable on this machine.
+Reproduced the strict startup error on fresh and existing configurations with Codex 0.179.0. Then verified strict startup on both and on the live configuration. Ran the full installer in a temporary home and setup_codex in a custom CODEX_HOME. Both preserved the resulting configuration bytes on a second run. Checked Bash syntax, ShellCheck 0.11.0 and git diff --check.
+
+## Errors & Mistakes
+None
+
+## Attempts & Outcomes
+The first Git fetch ran in the workspace sandbox and could not write FETCH_HEAD. The approved fetch retrieved the existing notes. An isolated check of the merge covered an absent table, normal and inline tables, dotted and quoted keys and an unrelated section. Repeating the merge did not rewrite the file.
+
+## Findings & Constraints
+merge_settings creates the tui table before the removal. Omitting a default alone leaves old keys in place. The full setup can update the modification time even with identical contents. This also happened before the change.
+
+## Relevant Files & Commits
+install.sh calls setup_codex. ce0d59e introduced the merge that preserves unrelated keys and comments. e5682cd explains the local plugin installation that follows the merge.
+
+## Open Questions
+None
